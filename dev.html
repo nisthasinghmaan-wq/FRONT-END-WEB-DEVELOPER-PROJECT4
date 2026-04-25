@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub Marketplace</title>
+    <style>
+        :root {
+            --primary-blue: #4f46e5;
+            --bg-gray: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --star-gold: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        /* Container Card */
+        .marketplace-container {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 30px;
+            position: relative;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .search-bar {
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            outline: none;
+            text-align: right;
+        }
+
+        /* Filter Pills */
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            border: 1px solid #edf2f7;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .thumbnail-placeholder {
+            height: 180px;
+            background: #fff;
+            border-bottom: 1px solid #edf2f7;
+            position: relative;
+        }
+
+        /* Icon in the top left of thumbnail */
+        .thumbnail-placeholder::before {
+            content: "📑";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+
+        .course-info {
+            padding: 20px;
+        }
+
+        .course-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .instructor {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: var(--star-gold);
+            font-size: 14px;
+        }
+
+        .student-count {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .price {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Fix for smaller screens */
+        @media (max-width: 600px) {
+            .course-grid { grid-template-columns: 1fr; }
+            .filters { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marketplace-container">
+        <header>
+            <div class="logo">LearnHub</div>
+            <input type="text" class="search-bar" placeholder="Search courses...">
+        </header>
+
+        <div class="filters">
+            <button class="filter-btn">Development</button>
+            <button class="filter-btn">Design</button>
+            <button class="filter-btn active">Business</button>
+            <button class="filter-btn">Marketing</button>
+        </div>
+
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="thumbnail-placeholder"></div>
+                <div class="course-info">
+                    <div class="course-title">Full Stack Web Development</div>
+                    <div class="instructor">By Dr. Sharma</div>
+                    <div class="rating-row">
+                        <span class="stars">★★★★★</span>
+                        <span class="student-count">(2.1k students)</span>
+                    </div>
+                    <div class="price">$49</div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="thumbnail-placeholder"></div>
+                <div class="course-info">
+                    <div class="course-title">UI/UX Design Masterclass</div>
+                    <div class="instructor">By Prof. Mehta</div>
+                    <div class="rating-row">
+                        <span class="stars">★★★★★</span>
+                        <span class="student-count">(3.5k students)</span>
+                    </div>
+                    <div class="price">$39</div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="thumbnail-placeholder"></div>
+                <div class="course-info">
+                    <div class="course-title">Digital Marketing Guide</div>
+                    <div class="instructor">By Ms. Gupta</div>
+                    <div class="rating-row">
+                        <span class="stars">★★★★★</span>
+                        <span class="student-count">(1.8k students)</span>
+                    </div>
+                    <div class="price">$29</div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="thumbnail-placeholder"></div>
+                <div class="course-info">
+                    <div class="course-title">Business Analytics</div>
+                    <div class="instructor">By Dr. Singh</div>
+                    <div class="rating-row">
+                        <span class="stars">★★★★★</span>
+                        <span class="student-count">(2.9k students)</span>
+                    </div>
+                    <div class="price">$59</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 LearnHub Marketplace
+        </footer>
+    </div>
+
+    <script>
+        // Simple script to handle category selection toggle
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                buttons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
